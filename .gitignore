@@ -1,0 +1,91 @@
+# ============================================
+# GRENADA EA PORTAL - GIT IGNORE
+# ============================================
+
+# Dependencies
+node_modules/
+**/node_modules/
+.pnp/
+.pnp.js
+.yarn/
+
+# Testing
+coverage/
+.nyc_output/
+**/coverage/
+
+# Next.js
+.next/
+**/.next/
+out/
+**/out/
+build/
+**/build/
+dist/
+**/dist/
+
+# docs
+
+
+# Environment variables (NEVER COMMIT THESE!)
+.env
+.env.*
+.env.local
+.env.*.local
+.env.prod
+!.env.example
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+pnpm-debug.log*
+
+# SSL certificates & secrets
+acme.json
+*.pem
+*.key
+*.cert
+*.crt
+
+# Operating System
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE / Editors
+.idea/
+.vscode/
+*.sublime-workspace
+*.sublime-project
+.history/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+.cache/
+
+# Docker
+docker-data/
+docker-compose.override.yml
+
+# Auto-generated files
+src/config/env.ts
+
+# Database backups (optional - keep if you want to ignore local backups)
+# database/*.sql
+# !database/seed-data.sql
+
+# ============================================
+# END OF GITIGNORE
+# ============================================
