@@ -109,7 +109,7 @@ function ServiceRequestsContent() {
   const [entitySearchTerm, setEntitySearchTerm] = useState('');
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const isAdmin = session?.user?.roleType === 'admin';
+  const isAdmin = ['admin', 'reporting'].includes(session?.user?.roleType as string);
   const isStaff = session?.user?.roleType === 'staff';
 
   // Set default entity filter for staff users and admin users
@@ -261,7 +261,7 @@ function ServiceRequestsContent() {
         <div>
           <h1 className="text-3xl font-bold text-gray-900">Service Requests</h1>
           <p className="text-gray-600 mt-1">
-            {session?.user?.roleType === 'admin'
+            {['admin', 'reporting'].includes(session?.user?.roleType as string)
               ? 'Manage EA service requests from all entities'
               : currentView === 'received'
                 ? 'Manage service requests received from other entities'

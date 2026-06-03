@@ -36,7 +36,7 @@ export async function GET(
     // Check authentication
     const session = (await getServerSession(authOptions)) as ExtendedSession
 
-    if (!session?.user || session.user.roleType !== 'admin') {
+    if (!session?.user || !['admin', 'reporting'].includes(session.user.roleType ?? '')) {
       return NextResponse.json(
         { success: false, error: 'Unauthorized' },
         { status: 403 }

@@ -310,6 +310,7 @@ async function getServiceRequestStats(entityId: string | null) {
  * Entity Master List
  * Source: /api/managedata/entities
  */
+
 async function getEntities(entityId: string | null) {
   let whereClause = '';
   const queryParams: Array<string | number | null> = [];

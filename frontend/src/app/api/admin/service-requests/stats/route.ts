@@ -60,8 +60,8 @@ export async function GET(request: NextRequest) {
         queryParams.push(session.user.entityId);
         paramIndex++;
       }
-    } else if (session.user.roleType === 'admin') {
-      // Admin can filter by entity_id param (no default - allow viewing all entities)
+    } else if (['admin', 'reporting'].includes(session.user.roleType)) {
+      // Admin/Reporting can filter by entity_id param (no default - allow viewing all entities)
       const finalEntityId = entityIdParam;
       if (finalEntityId) {
         const entityIds = finalEntityId.split(',').filter(Boolean);

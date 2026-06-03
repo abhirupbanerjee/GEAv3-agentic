@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Check authorization (admin or staff)
-    if (!['admin', 'staff'].includes(session.user.roleType)) {
+    if (!['admin', 'staff', 'reporting'].includes(session.user.roleType)) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 403 })
     }
 
@@ -47,7 +47,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Build visibility filter based on user role
-    const visibilityCondition = session.user.roleType === 'admin'
+    const visibilityCondition = ['admin', 'reporting'].includes(session.user.roleType)
       ? ''
       : " AND visibility = 'all_staff'"
 

@@ -75,7 +75,7 @@ CREATE TABLE IF NOT EXISTS user_roles (
     role_id SERIAL PRIMARY KEY,
     role_code VARCHAR(50) UNIQUE NOT NULL,
     role_name VARCHAR(100) NOT NULL,
-    role_type VARCHAR(20) NOT NULL CHECK (role_type IN ('admin', 'staff', 'public')),
+    role_type VARCHAR(20) NOT NULL CHECK (role_type IN ('admin', 'staff', 'public', 'reporting')),
     description TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );" > /dev/null 2>&1; then
