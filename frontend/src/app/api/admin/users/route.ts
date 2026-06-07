@@ -13,6 +13,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { pool } from '@/lib/db';
 import { getServiceRequestEntityId, getSetting } from '@/lib/settings';
+import { hasAdminView } from '@/lib/role-utils';
 
 /**
  * GET /api/admin/users
@@ -25,14 +26,14 @@ export async function GET(_request: NextRequest) {
     // Check authentication
     const session = await getServerSession(authOptions);
 
-    if (!session || !['admin', 'staff'].includes(session.user.roleType)) {
+    if (!session || !['admin', 'staff', 'reporting'].includes(session.user.roleType)) {
       return NextResponse.json(
         { error: 'Unauthorized - Admin or staff access required' },
         { status: 403 }
       );
     }
 
-    const isAdmin = session.user.roleType === 'admin';
+    const isAdmin = hasAdminView(session.user.roleType);
     const userEntityId = session.user.entityId;
 
     // Build query based on role

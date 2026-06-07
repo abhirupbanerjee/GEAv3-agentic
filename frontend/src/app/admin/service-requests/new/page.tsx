@@ -95,16 +95,17 @@ export default function NewServiceRequestPage() {
   const [attachments, setAttachments] = useState<Record<number, File>>({});
 
   const isAdmin = session?.user?.roleType === 'admin';
+  const isReporting = session?.user?.roleType === 'reporting';
   const isStaff = session?.user?.roleType === 'staff';
   const userEntityId = session?.user?.entityId;
 
-  // Redirect admin users - they should not create requests
+  // Redirect admin and reporting users - they should not create requests
   useEffect(() => {
-    if (status === 'authenticated' && isAdmin) {
-      alert('Admin users cannot create service requests. Only staff can submit requests to DTA.');
+    if (status === 'authenticated' && (isAdmin || isReporting)) {
+      alert('Only staff users can create service requests.');
       router.push('/admin/service-requests');
     }
-  }, [status, isAdmin, router]);
+  }, [status, isAdmin, isReporting, router]);
 
   // Fetch service provider entities
   const fetchServiceProviders = useCallback(async () => {

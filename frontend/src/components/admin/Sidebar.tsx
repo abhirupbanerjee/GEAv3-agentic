@@ -335,6 +335,7 @@ const navigationItems: NavigationItem[] = [
       { label: 'Content', tabKey: 'CONTENT' },
       { label: 'Admin Management', tabKey: 'USER_MANAGEMENT' },
       { label: 'Service Providers', tabKey: 'SERVICE_PROVIDERS' },
+      { label: 'AI Agents', tabKey: 'AI_AGENTS' },
       { label: 'Backups', tabKey: 'DATABASE' },
     ],
   },
@@ -427,6 +428,8 @@ function SidebarContent() {
   // Filter navigation items based on user role
   const visibleMenuItems = navigationItems.filter((item) => {
     if (!item.requiredRole) return true
+    // Reporting users see everything admin sees (read-only)
+    if (item.requiredRole === 'admin' && ['admin', 'reporting'].includes(session?.user?.roleType as string)) return true
     return session?.user?.roleType === item.requiredRole
   })
 

@@ -6,6 +6,7 @@
  */
 
 import { Session } from 'next-auth';
+import { hasAdminView } from '@/lib/role-utils';
 
 /**
  * Get entity filter for current user
@@ -19,8 +20,8 @@ import { Session } from 'next-auth';
 export function getEntityFilter(session: Session | null): string | null {
   if (!session?.user) return null;
 
-  // Admin users can access all entities (no filter)
-  if (session.user.roleType === 'admin') return null;
+  // Admin and reporting users can access all entities (no filter)
+  if (hasAdminView(session.user.roleType)) return null;
 
   // Staff users restricted to assigned entity
   return session.user.entityId || null;
@@ -65,8 +66,8 @@ export function validateEntityAccess(
 ): boolean {
   if (!session?.user) return false;
 
-  // Admin can access all entities
-  if (session.user.roleType === 'admin') return true;
+  // Admin and reporting can access all entities
+  if (hasAdminView(session.user.roleType)) return true;
 
   // Staff can only access their assigned entity
   return session.user.entityId === requestedEntityId;

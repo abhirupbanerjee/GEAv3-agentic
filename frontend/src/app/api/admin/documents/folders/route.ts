@@ -25,7 +25,7 @@ export async function GET() {
     }
 
     // Check authorization (admin or staff can view folders)
-    if (!['admin', 'staff'].includes(session.user.roleType)) {
+    if (!['admin', 'staff', 'reporting'].includes(session.user.roleType)) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 403 })
     }
 

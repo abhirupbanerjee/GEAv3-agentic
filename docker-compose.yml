@@ -10,6 +10,7 @@ volumes:
   gea_backups:
   documents_data:
   branding_data:
+  ai_agent_outputs_data:
 
 services:
   traefik:
@@ -145,9 +146,19 @@ services:
         - NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL}
     container_name: frontend
     restart: unless-stopped
+    env_file:
+      # Holds AI_AGENT_TOKEN_* variables. Add a new line per agent here
+      # (matching the `tokenEnv` field in src/config/ai-agents.json) and
+      # `docker compose up -d --force-recreate frontend` — no compose edit needed.
+      - .env.agents
+    ports:
+      - "3000:3000"
     networks:
       - geav3_network
     environment:
+      # Skip SSL verification (EY corporate proxy intercepts SSL)
+      - NODE_TLS_REJECT_UNAUTHORIZED=0
+
       # Runtime environment variables for database connection (via PgBouncer)
       - FEEDBACK_DB_HOST=pgbouncer
       - FEEDBACK_DB_PORT=5432
@@ -184,6 +195,14 @@ services:
       # Chatbot CSP (needed at runtime for proxy.ts frame-src)
       - CHATBOT_URL=${CHATBOT_URL}
 
+      # AI Agent bearer tokens are loaded from `.env.agents` via env_file above.
+      # Adding a new agent only requires editing `.env.agents` and the JSON registry.
+      # Paths inside the container for the bind-mounted registry + token files;
+      # the admin UI (Settings -> AI Agents) reads/writes through these paths.
+      - AI_AGENT_REGISTRY_PATH=/app/runtime/ai-agents.json
+      - AI_AGENT_TOKENS_PATH=/app/runtime/.env.agents
+      - AI_AGENT_MAPPINGS_PATH=/app/runtime/ai-agent-mappings.json
+
       # Database backup configuration (direct PostgreSQL access, bypasses PgBouncer)
       - BACKUP_DB_HOST=feedback_db
       - BACKUP_DB_PORT=5432
@@ -195,6 +214,13 @@ services:
       - gea_backups:/tmp/gea_backups
       - documents_data:/app/public/uploads/documents
       - branding_data:/app/public/uploads/branding
+      - ai_agent_outputs_data:/app/public/uploads/ai-agent-outputs
+      # AI agent registry + token file (managed via admin UI at runtime).
+      # Bind-mounting individual host files so edits made through the UI persist
+      # back to the repo source-of-truth files.
+      - ./frontend/src/config/ai-agents.json:/app/runtime/ai-agents.json
+      - ./.env.agents:/app/runtime/.env.agents
+      - ./frontend/src/config/ai-agent-mappings.json:/app/runtime/ai-agent-mappings.json
 
     depends_on:
       feedback_db:

@@ -11,6 +11,7 @@ import { useSidebarState } from '@/hooks/useSidebarState'
 
 // authRequired: null = always show, false = only anonymous, true = only authenticated
 const navigationItems = [
+  { label: 'Welcome', href: '/welcome', authRequired: null },
   { label: 'About', href: '/about', authRequired: null },
   { label: 'Services', href: '/services', authRequired: null },
   { label: 'Feedback', href: '/feedback', authRequired: false },

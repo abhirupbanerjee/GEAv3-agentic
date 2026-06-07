@@ -91,8 +91,9 @@ export default function UsersPage() {
 
   // Check if user is admin or staff
   const isAdmin = session?.user?.roleType === 'admin';
+  const hasAdminView = ['admin', 'reporting'].includes(session?.user?.roleType as string);
   const isStaff = session?.user?.roleType === 'staff';
-  const canAccessUsers = isAdmin || isStaff;
+  const canAccessUsers = hasAdminView || isStaff;
 
   useEffect(() => {
     if (status === 'authenticated' && canAccessUsers) {
@@ -185,7 +186,7 @@ export default function UsersPage() {
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Users</h1>
           <p className="text-sm text-gray-600 mt-1">
-            {isAdmin
+            {hasAdminView
               ? 'Manage authorized users and their access permissions'
               : 'View and add staff users for your entity'}
           </p>

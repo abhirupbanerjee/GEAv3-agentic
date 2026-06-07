@@ -25,8 +25,8 @@ export default function SettingRedirectPage() {
       return
     }
 
-    // Admin users get redirected to correct URL
-    if (session?.user?.roleType === 'admin') {
+    // Admin and reporting users get redirected to correct URL
+    if (session?.user?.roleType === 'admin' || session?.user?.roleType === 'reporting') {
       router.replace('/admin/settings')
     }
   }, [session, status, router])

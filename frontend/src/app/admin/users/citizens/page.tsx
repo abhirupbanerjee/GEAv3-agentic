@@ -71,7 +71,7 @@ export default function CitizensPage() {
   // Check if user is admin or staff
   const isAdmin = session?.user?.roleType === 'admin';
   const isStaff = session?.user?.roleType === 'staff';
-  const canAccessCitizens = isAdmin || isStaff;
+  const canAccessCitizens = isAdmin || isStaff || session?.user?.roleType === 'reporting';
 
   useEffect(() => {
     if (status === 'authenticated' && canAccessCitizens) {

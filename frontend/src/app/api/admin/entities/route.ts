@@ -18,7 +18,7 @@ export async function GET(_request: NextRequest) {
     // Check authentication and authorization
     const session = await getServerSession(authOptions);
 
-    if (!session || session.user.roleType !== 'admin') {
+    if (!session || !['admin', 'reporting'].includes(session.user.roleType)) {
       return NextResponse.json(
         { error: 'Unauthorized - Admin access required' },
         { status: 403 }
