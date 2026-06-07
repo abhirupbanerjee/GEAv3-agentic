@@ -37,7 +37,7 @@ export async function GET(request: NextRequest) {
     }
 
     // Check authorization (admin or staff)
-    if (!['admin', 'staff'].includes(session.user.roleType)) {
+    if (!['admin', 'staff', 'reporting'].includes(session.user.roleType)) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 403 })
     }
 
@@ -152,7 +152,7 @@ export async function GET(request: NextRequest) {
 
     // Get trash count for admin users (only once per request, not for every render)
     let trashCount = 0
-    if (session.user.roleType === 'admin') {
+    if (['admin', 'reporting'].includes(session.user.roleType)) {
       const trashResult = await pool.query(
         'SELECT COUNT(*) as count FROM documents WHERE is_active = false'
       )

@@ -4,6 +4,7 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { pool } from '@/lib/db'
 import { getEntityFilter } from '@/lib/entity-filter'
+import { hasAdminView } from '@/lib/role-utils'
 
 export const dynamic = 'force-dynamic'
 
@@ -21,7 +22,7 @@ export async function GET(request: NextRequest) {
 
     // Apply entity filter for staff users (for managedata page)
     const entityFilter = getEntityFilter(session)
-    const isAdmin = session.user.roleType === 'admin'
+    const isAdmin = hasAdminView(session.user.roleType)
 
     // Build WHERE clause based on entity filter
     let whereClause = ''

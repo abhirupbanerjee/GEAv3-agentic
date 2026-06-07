@@ -34,7 +34,7 @@ export function FilterSection({ onFilterChange, currentFilters }: FilterSectionP
   const [priorities, setPriorities] = useState<DropdownOption[]>([])
   const [searchTerm, setSearchTerm] = useState(currentFilters.search || '')
 
-  const isAdmin = session?.user?.roleType === 'admin'
+  const isAdmin = ['admin', 'reporting'].includes(session?.user?.roleType as string)
   const userEntityId = session?.user?.entityId
 
   // Fetch dropdown options on mount

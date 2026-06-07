@@ -26,7 +26,8 @@
 import { useState, useEffect, useCallback, Suspense } from 'react'
 import { useSession } from 'next-auth/react'
 import { useSearchParams, useRouter } from 'next/navigation'
-import { FiSettings, FiSave, FiRefreshCw, FiCheckCircle, FiAlertCircle, FiLock, FiUnlock, FiMail, FiUsers, FiLink, FiSliders, FiFileText, FiExternalLink, FiX, FiUpload, FiTrash2, FiEdit2, FiServer, FiZap, FiDatabase, FiDownload, FiPlay, FiClock, FiHardDrive, FiAlertTriangle, FiSmartphone } from 'react-icons/fi'
+import { FiSettings, FiSave, FiRefreshCw, FiCheckCircle, FiAlertCircle, FiLock, FiUnlock, FiMail, FiUsers, FiLink, FiSliders, FiFileText, FiExternalLink, FiX, FiUpload, FiTrash2, FiEdit2, FiServer, FiZap, FiDatabase, FiDownload, FiPlay, FiClock, FiHardDrive, FiAlertTriangle, FiSmartphone, FiCpu } from 'react-icons/fi'
+import AiAgentsPanel from './AiAgentsPanel'
 
 // Types
 interface SystemSetting {
@@ -82,6 +83,7 @@ const CATEGORIES = [
   { key: 'CONTENT', label: 'Content', icon: FiFileText, description: 'Footer links and leadership contacts' },
   { key: 'USER_MANAGEMENT', label: 'Admin Management', icon: FiUsers, description: 'Configure which entities can have admin users' },
   { key: 'SERVICE_PROVIDERS', label: 'Service Providers', icon: FiServer, description: 'Configure entities that can receive service requests' },
+  { key: 'AI_AGENTS', label: 'AI Agents', icon: FiCpu, description: 'Register and manage AI agents shown on the service request review page' },
   { key: 'DATABASE', label: 'Backups', icon: FiDatabase, description: 'Backup and restore database, manage scheduled backups' },
 ]
 
@@ -1474,11 +1476,11 @@ function SettingsPageContent() {
   }
 
   const currentCategorySettings = settings[activeCategory] || []
-  const groupedSettings = groupBySubcategory(currentCategorySettings, activeCategory)
+  const groupedSettings = activeCategory === 'AI_AGENTS' ? {} : groupBySubcategory(currentCategorySettings, activeCategory)
   const hasPendingChanges = Object.keys(pendingChanges).length > 0
 
-  // Block non-admin access (placed after all hooks to follow React Rules of Hooks)
-  if (status !== 'loading' && session?.user?.roleType !== 'admin') {
+  // Block non-admin/non-reporting access (placed after all hooks to follow React Rules of Hooks)
+  if (status !== 'loading' && !['admin', 'reporting'].includes(session?.user?.roleType as string)) {
     return (
       <div className="p-6 max-w-2xl mx-auto">
         <div className="bg-red-50 border border-red-200 rounded-lg p-6">
@@ -1505,6 +1507,11 @@ function SettingsPageContent() {
           </h1>
           <p className="text-gray-600 mt-1">Manage application configuration and integrations</p>
         </div>
+        {session?.user?.roleType === 'reporting' ? (
+          <span className="text-sm text-purple-600 bg-purple-50 px-3 py-1.5 rounded-full font-medium">
+            View Only Mode
+          </span>
+        ) : (
         <div className="flex items-center gap-3">
           {hasPendingChanges && (
             <span className="text-sm text-yellow-600 bg-yellow-50 px-3 py-1 rounded-full">
@@ -1528,6 +1535,7 @@ function SettingsPageContent() {
             Save Changes
           </button>
         </div>
+        )}
       </div>
 
       {/* Message */}
@@ -2050,8 +2058,13 @@ function SettingsPageContent() {
           </>
         )}
 
+        {/* AI Agents - Custom Panel */}
+        {activeCategory === 'AI_AGENTS' && (
+          <AiAgentsPanel />
+        )}
+
         {/* Empty state */}
-        {currentCategorySettings.length === 0 && activeCategory !== 'CONTENT' && activeCategory !== 'SERVICE_PROVIDERS' && activeCategory !== 'USER_MANAGEMENT' && activeCategory !== 'DATABASE' && (
+        {currentCategorySettings.length === 0 && activeCategory !== 'CONTENT' && activeCategory !== 'SERVICE_PROVIDERS' && activeCategory !== 'USER_MANAGEMENT' && activeCategory !== 'DATABASE' && activeCategory !== 'AI_AGENTS' && (
           <div className="text-center py-12 bg-gray-50 rounded-lg">
             <FiSettings className="w-12 h-12 text-gray-300 mx-auto mb-4" />
             <h3 className="text-gray-600 font-medium">No settings in this category</h3>

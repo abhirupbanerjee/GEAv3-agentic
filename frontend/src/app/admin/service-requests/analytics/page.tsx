@@ -214,8 +214,8 @@ export default function ServiceRequestAnalyticsPage() {
         </div>
       </div>
 
-      {/* Entity Distribution (Admin only) */}
-      {session?.user?.roleType === 'admin' && analytics.entity_distribution.length > 0 && (
+      {/* Entity Distribution (Admin and Reporting) */}
+      {['admin', 'reporting'].includes(session?.user?.roleType as string) && analytics.entity_distribution.length > 0 && (
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
           <h3 className="text-lg font-semibold text-gray-900 mb-4">Requests by Entity</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

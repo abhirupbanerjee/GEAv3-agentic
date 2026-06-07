@@ -82,9 +82,33 @@ docker-compose.override.yml
 # Auto-generated files
 src/config/env.ts
 
-# Database backups (optional - keep if you want to ignore local backups)
-# database/*.sql
-# !database/seed-data.sql
+# Database backups (local / scheduled snapshots)
+*_backup_*.sql
+safety_backup_*.sql
+feedback_backup_*.sql
+
+# Script backups
+*.backup
+*.backup-*
+
+# Scratch / output files at repo root
+/out*.txt
+/sync-resp.txt
+/ab.json
+/body.json
+/jobs.json
+/root.json
+/spec.json
+
+# loader.io verification (treated as local-only here)
+loaderio-*.txt
+
+# Misc local folders
+New folder/
+New folder*/
+
+# Frontend debug helpers
+frontend/debug-token.js
 
 # ============================================
 # END OF GITIGNORE

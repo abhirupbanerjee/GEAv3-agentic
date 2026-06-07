@@ -231,7 +231,7 @@ export default function AnalyticsPage() {
   const [showAllComments, setShowAllComments] = useState(false)
 
   const isStaff = session?.user?.roleType === 'staff'
-  const isAdmin = session?.user?.roleType === 'admin'
+  const isAdmin = ['admin', 'reporting'].includes(session?.user?.roleType as string)
   const isDTA = session?.user?.entityId === 'AGY-005'
 
   // Close dropdown when clicking outside
